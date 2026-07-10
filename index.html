@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 ChatGPT-koder som fungerar | @joudgor</title>
+<meta name="description" content="20 korta koder du skriver i slutet av din ChatGPT-prompt för att få bättre svar. Från mer naturlig text till riskanalys, källor och motargument. Hela listan, på svenska.">
+<meta property="og:title" content="20 ChatGPT-koder som fungerar">
+<meta property="og:description" content="Skriv en kod i slutet av din prompt, så tänker och svarar ChatGPT bättre. Här är alla 20.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F6F3; --bg-alt:#FBFBFA; --surface:#FFFFFF; --border:#EAEAEA; --border-soft:rgba(0,0,0,0.06);
+    --ink:#1F1D1B; --text:#3D3A36; --muted:#787774; --cta:#141210;
+    --red-bg:#FDEBEC; --red-tx:#9F2F2D;
+    --blue-bg:#E1F3FE; --blue-tx:#1F6C9F;
+    --green-bg:#EDF3EC; --green-tx:#346538;
+    --yellow-bg:#FBF3DB; --yellow-tx:#956400;
+    --cloth-bg:#FBECE1; --cloth-tx:#B4481F;
+    --brand:#1A6BFF; --brand-dk:#1457E0;
+    --logo:'Syne','Manrope',sans-serif;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Manrope','Helvetica Neue',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono','SF Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;background:var(--bg);}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 32px;}
+  .narrow{max-width:820px;}
+  .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(620px 420px at 78% -6%, rgba(173,140,90,0.05), rgba(173,140,90,0) 70%);}
+  .page{position:relative;z-index:1;}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,246,243,0.72);
+    backdrop-filter:saturate(150%) blur(12px);border-bottom:1px solid var(--border);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;transition:opacity .2s ease;}
+  .brand:hover{opacity:.65;}
+  .brand .mk{width:26px;height:26px;border-radius:7px;background:#1A6BFF;display:flex;align-items:center;justify-content:center;}
+  .brand .mk span{color:#fff;font-family:var(--logo);font-weight:800;font-size:15px;line-height:1;}
+  .brand b{font-family:var(--logo);font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-0.01em;}
+  nav .handle{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;}
+
+  header.hero{padding:96px 0 36px;}
+  .eyebrow{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
+  h1{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-0.03em;margin:22px 0 0;}
+  h1 em{font-style:italic;font-weight:500;color:var(--cloth-tx);}
+  .lede{font-size:19px;line-height:1.65;color:var(--text);margin-top:26px;max-width:680px;}
+  .lede b{color:var(--ink);font-weight:600;}
+
+  .fmt{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;}
+  .fmt span{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:9999px;padding:7px 14px;}
+
+  .fig{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);margin-top:16px;}
+  .fig.illus{background:#FBFBFA;}
+  .fig.illus svg{width:100%;height:auto;display:block;}
+  .fig.illus.hero{border:0;background:transparent;margin-top:30px;}
+  .fig.illus.hero svg{border-radius:14px;}
+
+  section{padding:60px 0;}
+  .sec-head{margin-bottom:8px;}
+  h2{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(27px,3.5vw,38px);line-height:1.1;letter-spacing:-0.02em;}
+  .sec-sub{color:var(--muted);font-size:16px;margin-top:10px;max-width:640px;}
+
+  .codes{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .code-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:5px;transition:border-color .2s ease,transform .12s ease;}
+  .code-card:hover{border-color:#d9d3c8;transform:translateY(-1px);}
+  .code-card .num{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.08em;color:var(--muted);}
+  .code-card .code{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--cloth-tx);letter-spacing:-0.01em;}
+  .code-card .desc{font-size:14.5px;color:var(--text);line-height:1.5;}
+  @media(max-width:680px){ .codes{grid-template-columns:1fr;} }
+
+  .note{margin-top:26px;font-size:15px;color:var(--text);line-height:1.6;background:var(--green-bg);
+    border:1px solid rgba(52,101,56,0.16);border-radius:12px;padding:16px 18px;display:flex;gap:12px;}
+  .note .lb{flex:0 0 auto;color:var(--green-tx);}
+  .note .lb svg{width:19px;height:19px;display:block;}
+  .note b{color:var(--green-tx);font-weight:600;}
+
+  .cta{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:56px 48px;text-align:center;}
+  .cta h2{font-size:clamp(25px,3.3vw,35px);}
+  .cta p{color:var(--muted);font-size:16px;margin:14px auto 0;max-width:480px;}
+  .btn{display:inline-block;margin-top:28px;background:var(--cta);color:#fff;text-decoration:none;font-family:var(--sans);
+    font-weight:600;font-size:15px;padding:14px 26px;border-radius:6px;transition:background .2s ease,transform .12s ease;}
+  .btn:hover{background:#332e29;}
+  .btn:active{transform:scale(0.98);}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;}
+  .cta-btns .btn{margin-top:0;}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--border);}
+  .btn-ghost:hover{background:var(--bg);}
+  .btn-book{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;}
+  .btn-book:hover{background:var(--brand-dk);}
+  .btn-book svg{width:18px;height:18px;}
+  .cta-or{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-top:18px;}
+
+  .float-cta{position:fixed;right:22px;bottom:22px;z-index:60;max-width:312px;
+    background:var(--surface);border:1.5px solid var(--brand);
+    border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.10);transition:transform .14s ease,box-shadow .2s ease;}
+  .float-cta:hover{box-shadow:0 10px 30px rgba(0,0,0,0.14);transform:translateY(-2px);}
+  .fc-link{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 16px;}
+  .fc-text{display:flex;flex-direction:column;line-height:1.3;}
+  .fc-text b{font-size:14px;color:var(--ink);font-weight:700;}
+  .fc-text span{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .fc-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:600;
+    font-size:11px;color:#fff;background:var(--brand);border-radius:9999px;padding:8px 12px;white-space:nowrap;}
+  .fc-btn svg{width:13px;height:13px;}
+  .fc-close{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);
+    background:var(--surface);color:var(--muted);font-size:14px;line-height:1;cursor:pointer;display:flex;
+    align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.12);}
+  .fc-close:hover{color:var(--ink);}
+  @media(max-width:820px){
+    .float-cta{right:12px;left:12px;bottom:12px;max-width:none;}
+    .fc-link{justify-content:space-between;padding:12px 14px;}
+    .fc-text b{font-size:13.5px;}
+  }
+
+  footer{border-top:1px solid var(--border);padding:34px 0 56px;margin-top:80px;}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer .h{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--ink);letter-spacing:0.02em;}
+  footer .p{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.04em;}
+
+  .reveal{opacity:0;transform:translateY(12px);}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0.16,1,0.3,1),transform .6s cubic-bezier(0.16,1,0.3,1);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+
+  @media(max-width:820px){
+    .wrap{padding:0 22px;}
+    section{padding:48px 0;}
+    header.hero{padding:64px 0 24px;}
+    .cta{padding:40px 24px;}
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="page">
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="https://ikapp.ai" target="_blank" rel="noopener">
+        <div class="mk"><span>I</span></div>
+        <b>Ikapp</b>
+      </a>
+      <div class="handle">@joudgor</div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Koder för ChatGPT</div>
+      <h1 class="reveal">20 ChatGPT-koder som <em>fungerar</em></h1>
+      <p class="lede reveal">Skriv en av de här koderna i slutet av din prompt, så tänker och svarar ChatGPT på ett bättre sätt. <b>Här är alla 20.</b></p>
+      <div class="fmt reveal">
+        <span>ChatGPT</span>
+        <span>20 koder</span>
+        <span>Gratis</span>
+      </div>
+      <figure class="fig illus hero reveal"><svg viewBox="0 0 1040 420" xmlns="http://www.w3.org/2000/svg" role="img"><title>En ChatGPT-prompt med en slash-kod på slutet, och några kod-etiketter runt omkring</title>
+        <g stroke="#1F1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="150" y="116" width="540" height="188" rx="18" fill="#FFFFFF"/>
+          <line x1="150" y1="160" x2="690" y2="160"/>
+          <circle cx="178" cy="138" r="6" fill="#B4481F" stroke="none"/><circle cx="200" cy="138" r="6" fill="#EAEAEA" stroke="none"/><circle cx="222" cy="138" r="6" fill="#EAEAEA" stroke="none"/>
+        </g>
+        <g stroke="none">
+          <rect x="178" y="192" width="380" height="12" rx="6" fill="#787774"/>
+          <rect x="178" y="220" width="300" height="12" rx="6" fill="#C4BFB7"/>
+        </g>
+        <g>
+          <rect x="178" y="250" width="128" height="34" rx="17" fill="#FBECE1" stroke="#B4481F" stroke-width="2"/>
+          <text x="242" y="272" font-family="'JetBrains Mono','SF Mono',monospace" font-size="16" font-weight="700" fill="#B4481F" text-anchor="middle">/kod</text>
+        </g>
+        <g font-family="'JetBrains Mono','SF Mono',monospace" font-size="15" font-weight="700">
+          <g><rect x="740" y="122" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="2"/><text x="815" y="148" fill="#B4481F" text-anchor="middle">/human</text></g>
+          <g><rect x="772" y="182" width="128" height="40" rx="20" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="2"/><text x="836" y="208" fill="#B4481F" text-anchor="middle">/swot</text></g>
+          <g><rect x="744" y="242" width="156" height="40" rx="20" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="2"/><text x="822" y="268" fill="#B4481F" text-anchor="middle">/källor</text></g>
+        </g>
+        <path d="M110 196 l7 18 l18 7 l-18 7 l-7 18 l-7 -18 l-18 -7 l18 -7 z" fill="#1A6BFF" stroke="none"/>
+      </svg></figure>
+    </div>
+  </header>
+
+  <!-- CODES -->
+  <section class="wrap narrow" style="padding-top:8px;margin:0 auto;">
+    <div class="sec-head reveal">
+      <h2>De 20 koderna</h2>
+      <div class="sec-sub">Skriv koden i slutet av din prompt, så gör ChatGPT resten.</div>
+    </div>
+
+    <div class="codes">
+      <div class="code-card reveal"><span class="num">01</span><span class="code">/human</span><span class="desc">Gör AI-svar mer naturliga, personliga och mindre robotiska.</span></div>
+      <div class="code-card reveal"><span class="num">02</span><span class="code">/redteam</span><span class="desc">Tvingar ChatGPT att kritisera en idé aggressivt och hitta svagheter.</span></div>
+      <div class="code-card reveal"><span class="num">03</span><span class="code">/meta</span><span class="desc">Får ChatGPT att analysera själva frågan och perspektivet innan svaret.</span></div>
+      <div class="code-card reveal"><span class="num">04</span><span class="code">/eli10</span><span class="desc">Förklarar komplicerade saker som om du vore 10 år gammal.</span></div>
+      <div class="code-card reveal"><span class="num">05</span><span class="code">/sokrates</span><span class="desc">Byter från att ge direkta svar till att guida dig genom frågor.</span></div>
+      <div class="code-card reveal"><span class="num">06</span><span class="code">/alt3</span><span class="desc">Ger tre helt olika versioner eller angreppssätt.</span></div>
+      <div class="code-card reveal"><span class="num">07</span><span class="code">/källor</span><span class="desc">Fokuserar på att tydligt visa var information kommer ifrån.</span></div>
+      <div class="code-card reveal"><span class="num">08</span><span class="code">/antaganden</span><span class="desc">Hittar dolda antaganden som kan vara fel i en idé eller fråga.</span></div>
+      <div class="code-card reveal"><span class="num">09</span><span class="code">/motargument</span><span class="desc">Tar fram de starkaste argumenten emot din ståndpunkt.</span></div>
+      <div class="code-card reveal"><span class="num">10</span><span class="code">/djävulensadvokat</span><span class="desc">Argumenterar medvetet emot dig för att testa din idé.</span></div>
+      <div class="code-card reveal"><span class="num">11</span><span class="code">/steelman</span><span class="desc">Bygger den starkaste möjliga versionen av ett motargument.</span></div>
+      <div class="code-card reveal"><span class="num">12</span><span class="code">/swot</span><span class="desc">Analyserar styrkor, svagheter, möjligheter och hot.</span></div>
+      <div class="code-card reveal"><span class="num">13</span><span class="code">/riskkarta</span><span class="desc">Identifierar de största riskerna i en plan eller ett beslut.</span></div>
+      <div class="code-card reveal"><span class="num">14</span><span class="code">/pareto</span><span class="desc">Hittar de få sakerna som ger störst resultat.</span></div>
+      <div class="code-card reveal"><span class="num">15</span><span class="code">/ooda</span><span class="desc">Analyserar ett problem genom modellen Observera, Orientera, Besluta, Agera.</span></div>
+      <div class="code-card reveal"><span class="num">16</span><span class="code">/brainstorm100</span><span class="desc">Genererar en stor mängd idéer istället för bara några få.</span></div>
+      <div class="code-card reveal"><span class="num">17</span><span class="code">/kortare</span><span class="desc">Tar en lång text och gör den mer koncis.</span></div>
+      <div class="code-card reveal"><span class="num">18</span><span class="code">/förbättra</span><span class="desc">Gör en text tydligare, starkare och mer professionell.</span></div>
+      <div class="code-card reveal"><span class="num">19</span><span class="code">/förenkla</span><span class="desc">Gör komplex information enklare att förstå.</span></div>
+      <div class="code-card reveal"><span class="num">20</span><span class="code">/jämför</span><span class="desc">Jämför flera alternativ sida vid sida så du lättare kan välja.</span></div>
+    </div>
+
+    <div class="note reveal"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Det här är inga magiska koder som låser upp en hemlig version av ChatGPT. Men de fungerar, för de ger modellen <b>tydligare instruktioner</b> om hur den ska tänka och svara.</span></div>
+  </section>
+
+  <!-- CTA -->
+  <section id="kontakt" style="padding-top:8px">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Vill du lära dig AI, eller veta om ditt företag kan använda det?</h2>
+        <p>Jag hjälper dig komma igång, från första frågan till färdig rutin. Hör av dig så tar vi reda på om och var AI passar för dig eller ditt företag.</p>
+        <a class="btn btn-book" href="https://cal.com/jude-hwaijeh-oix30w/strategisamtal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Boka ett strategisamtal</a>
+        <div class="cta-or">eller hör av dig direkt</div>
+        <div class="cta-btns">
+          <a class="btn btn-ghost" href="mailto:jude@ikapp.ai">Mejla jude@ikapp.ai</a>
+          <a class="btn btn-ghost" href="https://instagram.com/joudgor">Skriv på Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="h">@joudgor</div>
+      <div class="p">powered by Ikapp.ai</div>
+    </div>
+  </footer>
+
+  <div class="float-cta" id="floatCta">
+    <button class="fc-close" type="button" aria-label="Stäng">&times;</button>
+    <a class="fc-link" href="#kontakt">
+      <span class="fc-text">
+        <b>Kan ditt företag använda AI?</b>
+        <span>Eller vill du lära dig själv?</span>
+      </span>
+      <span class="fc-btn">Ta reda på det <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+    else{
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      },{threshold:0, rootMargin:'0px 0px 12% 0px'});
+      els.forEach(function(e){io.observe(e);});
+    }
+    var fc=document.getElementById('floatCta');
+    if(fc){ var fcc=fc.querySelector('.fc-close'); if(fcc){ fcc.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); fc.style.display='none'; }); } }
+  })();
+</script>
+</body>
+</html>
